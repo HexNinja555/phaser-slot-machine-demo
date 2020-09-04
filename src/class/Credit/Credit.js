@@ -2,7 +2,7 @@ import Key from '../../Key/keyScene';
 import Options from '../../Constants/options';
 import Sprite from '../Sprite';
 import Config from '../../Config/config';
-
+//Class Credit
 export default class Credit {
     constructor(scene, keyCredit = Key.credit) {
         this.scene = scene;
@@ -28,5 +28,5 @@ export default class Credit {
             });
         });
     }
-    /*end function*/
+    /*end function credit*/
 }

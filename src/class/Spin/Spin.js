@@ -2,16 +2,14 @@ import Key from '../../Key/keyScene';
 import Config from '../../Config/config';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
-import gameOptions from '../../Constants/gameOptions';
-import FreeSpin from '../FreeSpin/FreeSpin';
 import Sprite from '../Sprite';
-
+//Class Spin
 export default class Spin {
     constructor(scene, keySpin = Key.spin) {
         this.scene = scene;
         this.printResult();
         this.clearColor();
-        this.time = 0;
+        this.time = 1500;
     }
 
     clearColor() {
@@ -24,35 +22,38 @@ export default class Spin {
         this.scene.btnSound.clearTint();
     }
 
-    /*end function*/
+    /*end function clear color*/
 
     printResult() {
-        var s1, s2, s3, s4, s5;
-        if(this.scene.baseSpin.tweens) {
-            s1 = this.scene.baseSpin.tweens.columnTween1.targets[0];
-            s2 = this.scene.baseSpin.tweens.columnTween2.targets[0];
-            s3 = this.scene.baseSpin.tweens.columnTween3.targets[0];
-            s4 = this.scene.baseSpin.tweens.columnTween4.targets[0];
-            s5 = this.scene.baseSpin.tweens.columnTween5.targets[0];   
+        var s1, s2, s3, s4, s5, autoSpin = this.scene.autoSpin.tweens,
+        baseSpin = this.scene.baseSpin.tweens;
+        if(autoSpin) {
+            s1 = autoSpin.columnTween1.targets[0];
+            s2 = autoSpin.columnTween2.targets[0];
+            s3 = autoSpin.columnTween3.targets[0];
+            s4 = autoSpin.columnTween4.targets[0];
+            s5 = autoSpin.columnTween5.targets[0];   
         } else {
-            s1 = this.scene.autoSpin.tweens.columnTween1.targets[0];
-            s2 = this.scene.autoSpin.tweens.columnTween2.targets[0];
-            s3 = this.scene.autoSpin.tweens.columnTween3.targets[0];
-            s4 = this.scene.autoSpin.tweens.columnTween4.targets[0];
-            s5 = this.scene.autoSpin.tweens.columnTween5.targets[0];
+            s1 = baseSpin.columnTween1.targets[0];
+            s2 = baseSpin.columnTween2.targets[0];
+            s3 = baseSpin.columnTween3.targets[0];
+            s4 = baseSpin.columnTween4.targets[0];
+            s5 = baseSpin.columnTween5.targets[0];
         }
-
-        Options.result.push([s1.list[3].frame.name, s1.list[2].frame.name,s1.list[1].frame.name],
-        [s2.list[3].frame.name, s2.list[2].frame.name,s2.list[1].frame.name],
-        [s3.list[3].frame.name, s3.list[2].frame.name,s3.list[1].frame.name],
-        [s4.list[3].frame.name, s4.list[2].frame.name,s4.list[1].frame.name],
-        [s5.list[3].frame.name, s5.list[2].frame.name,s5.list[1].frame.name]);
-        this.getvaluesResults();
+        //push symbols name
+        Options.result.push([s1.list[3].frame.name, s1.list[2].frame.name,
+        s1.list[1].frame.name],[s2.list[3].frame.name, s2.list[2].frame.name,
+        s2.list[1].frame.name],[s3.list[3].frame.name, s3.list[2].frame.name,
+        s3.list[1].frame.name],[s4.list[3].frame.name, s4.list[2].frame.name,
+        s4.list[1].frame.name],[s5.list[3].frame.name, s5.list[2].frame.name,
+        s5.list[1].frame.name]);
+        //function winning lines
+        this.getwinningLines();
     }
 
-    /*end function*/
+    /*end function print result*/
 
-    getvaluesResults() {
+    getwinningLines() {
         for(let lineIndx = 0; lineIndx < Options.line; 
             lineIndx ++) {
             let streak = 0;
@@ -68,7 +69,7 @@ export default class Spin {
                     if(symbolAtCoords != currentkind) {
                         break;
                     }
-                    streak += 1;
+                    streak ++;
                 }
             }
 
@@ -83,35 +84,72 @@ export default class Spin {
             this.audioPlayLose();
         }
         //get line array
-        this.getLineArray(Options.winningLines); 
+        this.getLineArray(Options.winningLines);
         //reset Options
         this.resetOptions();
     }
 
-    /*end function*/
+    // checkLinesRightToLeft() {
+    //     for(let lineIndx = 0; lineIndx < Options.line; 
+    //         lineIndx ++) {
+    //         let streak = 0;
+    //         let currentkind = null;
+    //         for(let coordIndx = Options.payLines[lineIndx].
+    //             length - 1; coordIndx >= 0 ; coordIndx --) {
+    //             let coords = Options.payLines[lineIndx][coordIndx];
+    //             let symbolAtCoords = Options.result[coords[0]][coords[1]];
+    //             if(coordIndx === 4) {
+    //                 currentkind = symbolAtCoords;
+    //                 streak = 1;
+    //             } else {
+    //                 if(symbolAtCoords != currentkind) {
+    //                     break;
+    //                 }
+    //                 streak ++;
+    //             }   
+    //         }
+    //         //check streak >= 3 push line index
+    //         if(streak >= 3) {
+    //             Options.winningLines.push(lineIndx);
+    //             //audio win
+    //             this.audioPlayWin();
+    //             //function math money
+    //             this.mathMoney(currentkind, streak);
+    //         }
+    //         //audio lose
+    //         this.audioPlayLose();
+    //     }
+    //     //get line array
+    //     this.getLineArray(Options.winningLines);
+    //     //reset Options
+    //     this.resetOptions();
+    // }
+
+    /*end function get winning line*/
 
     getLineArray(lineArr) {
         if(!lineArr.length) {
             return;
         }
-        for(let i= 0; i < lineArr.length; i++) {
+        for(let i = 0; i < lineArr.length; i++) {
             Options.lineArray.push(new Sprite(this.scene, Config.width / 2, 
             Config.height / 2, 'line', 'payline_' + lineArr[i] +'.png'));
         }
     }
 
-    /*end function*/
+    /*end function get line array*/
 
     mathMoney(symbolName, streak) {
+        let index = streak - 3;
         if(streak === 3)
-            this.symbolValue(symbolName, 0); 
+            this.symbolValue(symbolName, index); 
         else if(streak === 4) 
-            this.symbolValue(symbolName, 1);
+            this.symbolValue(symbolName, index);
         else 
-            this.symbolValue(symbolName, 2);
+            this.symbolValue(symbolName, index);
     }
 
-    /*end function*/
+    /*end function math money*/
 
     resetOptions() {
         //reset win && result 
@@ -121,7 +159,7 @@ export default class Spin {
         Options.winningLines = [];
     }
 
-    /*end function*/
+    /*end function reset Options*/
 
     symbolValue(symbolName, index) {
         switch(symbolName) {
@@ -158,7 +196,7 @@ export default class Spin {
         } 
     }
 
-    /*end function*/
+    /*end function symbols value*/
 
     audioPlayWin() {
         if (this.scene.audioMusicName === 'btn_music.png') {
@@ -167,7 +205,7 @@ export default class Spin {
         }
     }
 
-    /*end function*/
+    /*end function audio play win*/
 
     audioPlayLose() {
         if (this.scene.audioMusicName === 'btn_music.png') {
@@ -176,22 +214,16 @@ export default class Spin {
         }
     }
 
-    /*end function*/
+    /*end function audio play lose*/
 
     getMoney(money) {
         let maxBet = Options.line * Options.coin;
         let payValue = money / Options.line;
         Options.win += (payValue * maxBet);
         this.setTextureWin(Options.win);
-        //free spin
-        //gameOptions.countFree++;
-        //count free >= 5 
-        // if(gameOptions.countFree >= 2) {
-        //      this.classFreeSpin = new FreeSpin(this.scene, Key.FreeSpin);
-        // }
     }
 
-    /*end function*/
+    /*end function get money*/
 
     setTextureWin(value) {
         Options.moneyWin = value;
@@ -203,11 +235,12 @@ export default class Spin {
             //set timer auto spin = true
             if(typeof this.scene.autoSpin.timer != 'undefined') {
                 this.scene.autoSpin.timer.paused = true;
-                this.bigWin();
+                this.youWinTimer();
             } else {
-                this.bigWin();
+                this.youWinTimer();
             }
         }
+        //set width text win
         var width;
         if(Options.moneyWin >= 100000) {
             width = Config.width - 340;
@@ -220,6 +253,7 @@ export default class Spin {
         } else {
             width = Config.width - 340;
         }
+        //check empty text win
         if (!this.scene.txtWin) {
             this.scene.txtWin = this.scene.add.text(width, Config.height - 130, 'WIN: ' + Options.moneyWin + ' $ ', Style.styleWin);
         } else {
@@ -230,9 +264,9 @@ export default class Spin {
         this.scene.baseSpin.saveLocalStorage();
     }
 
-    /*end function*/
+    /*end function set texture win*/
 
-    bigWin() {
+    youWinTimer() {
         if(this.scene.audioMusicName === 'btn_music.png') {
             this.scene.audioObject.musicDefault.stop();
             this.scene.audioObject.audioBigWin.play(); 
@@ -270,6 +304,7 @@ export default class Spin {
                                 //play audio default
                                 this.scene.audioObject.musicDefault.play();
                             }
+                            //detroys image and text
                             this.youWin.destroy();
                             this.timeMoneyWin.destroy();
                             this.txtDollars.destroy();
@@ -289,25 +324,19 @@ export default class Spin {
         });
     }
 
-    /*end function */
+    /*end function you win timer */
 
     setTextX(value) {
         if(value >= 100000) {
-            this.timeMoneyWin.x = 515;
+            this.timeMoneyWin.x = 465;
             this.txtDollars.x = 785;
         } else if(value >= 10000) {
-            this.timeMoneyWin.x = 520;
+            this.timeMoneyWin.x = 495;
             this.txtDollars.x = 770;
-        } else if(value >= 1000) {
+        } else {
             this.timeMoneyWin.x = 525;
             this.txtDollars.x = 760;
-        } else if(value >= 100) {
-            this.timeMoneyWin.x = 560;
-            this.txtDollars.x = 740;
-        } else {
-            this.timeMoneyWin.x = 580;
-            this.txtDollars.x = 710;
         }
     }
-     /*end function*/
+    /*end function set text X*/
 }

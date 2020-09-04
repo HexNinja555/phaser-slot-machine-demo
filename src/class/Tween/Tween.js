@@ -1,7 +1,7 @@
 import Key from '../../Key/keyScene';
 import Options from '../../Constants/options';
 import Spin from '../Spin/Spin';
-
+//Class Tween
 export default class Tween {   
     constructor(scene, keyTween = Key.tween) {
         this.scene = scene;
@@ -92,6 +92,8 @@ export default class Tween {
         }, this);
     }
 
+    /*end function add tween*/
+
     onRepeat() {
         const randomNumber = Phaser.Math.RND.between(0, 9);
         this.updateTo('y', this.targets[0].y + Options.symbolHeight, true);
@@ -100,6 +102,8 @@ export default class Tween {
         symbol.setVisible(true).setTexture('symbols_blur', 'symbols_' + randomNumber + '.png');
         this.targets[0].moveTo(symbol, 4);
     }
+
+    /*end function on repeat*/
 
     onComplete() {
         this.targets[0].scene.tweens.add({
@@ -132,4 +136,5 @@ export default class Tween {
             }
         });  
     }
+    /*end function on complete*/
 }

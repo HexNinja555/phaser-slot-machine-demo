@@ -2,9 +2,10 @@ import Config from '../../Config/config';
 import Key from '../../Key/keyScene';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
+//import Class
 import Sprite from '../Sprite';
 import Tween from '../Tween/Tween';
-
+//Class Auto Spin
 export default class AutoSpin {
     constructor(scene, keyAutoSpin = Key.autoSpin) {
         this.scene = scene;
@@ -25,7 +26,7 @@ export default class AutoSpin {
         this.buttonAuto.on('pointerup', () => this.buttonAuto.setScale(1));
     }
 
-    /*end function*/
+    /*end function auto spin*/
 
     playSpeedAuto() {
         //set text auto
@@ -68,7 +69,7 @@ export default class AutoSpin {
         }
     }
 
-    /*end function*/
+    /*end function play speed auto*/
 
     plus() {
         this.btnPlus = new Sprite(this.scene, Config.width / 2 - 100, Config.height / 2 - 100,
@@ -88,7 +89,7 @@ export default class AutoSpin {
         this.btnPlus.on('pointerup', () => this.btnPlus.setScale(1));
     }
 
-    /*end function*/
+    /*end function plus*/
 
     minus() {
         this.btnMinus = new Sprite(this.scene, Config.width / 2 + 100, Config.height / 2 - 100,
@@ -108,7 +109,7 @@ export default class AutoSpin {
         this.btnMinus.on('pointerup', () => this.btnMinus.setScale(1));
     }
 
-    /*end function*/
+    /*end function minus*/
 
     play() {
         this.btnPlay = new Sprite(this.scene, Config.width / 2, Config.height / 2 + 100,
@@ -125,7 +126,7 @@ export default class AutoSpin {
         });
     }
 
-    /*end function*/
+    /*end function play*/
     
     exit() {
         this.btnExit = new Sprite(this.scene, Config.width - 30 , 
@@ -141,7 +142,7 @@ export default class AutoSpin {
         });
     }
 
-    /*end function*/
+    /*end function exit*/
 
     speedPlay(speed) {
         //set text speed
@@ -183,12 +184,14 @@ export default class AutoSpin {
         });
     }
 
-    /*end function*/
+    /*end function speed play*/
 
     setTextAuto() {
         Options.txtAutoSpin = 'AUTO';
         this.txtAutoSpin.setText(Options.txtAutoSpin);
     }
+
+    /*end function set text auto*/
 
     setXAuto() {
         if(Options.txtAuto >= 100) 
@@ -199,7 +202,7 @@ export default class AutoSpin {
             this.txtAuto.x = 635;
     }
 
-    /*end function*/
+    /*end function set text X auto*/
     
     removeImgAuto() {
         this.bgAuto.destroy();
@@ -211,5 +214,5 @@ export default class AutoSpin {
         this.btnExit.destroy();
     }
 
-    /*end function*/
+    /*end function remove image auto*/
 }

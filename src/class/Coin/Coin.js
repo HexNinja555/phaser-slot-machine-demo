@@ -3,7 +3,7 @@ import Config from '../../Config/config';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
 import Sprite from '../Sprite';
-
+//Class Coin
 export default class Coin {
     constructor(scene, keyCoin = Key.coin) {
         this.scene = scene;
@@ -21,7 +21,7 @@ export default class Coin {
         this.coin.on('pointerup', () => this.coin.setScale(1));
     }
 
-    /*end function*/
+    /*end function add coin*/
 
     buttonCoin() {
         if (!Options.checkClick && Options.txtAutoSpin === 'AUTO') {
@@ -39,4 +39,5 @@ export default class Coin {
             }
         }
     }
+    /*end function button coin*/
 }

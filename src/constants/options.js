@@ -1,3 +1,4 @@
+//Options
 export default {
 	money: 100000,
 	txtSpin: 'SPIN',

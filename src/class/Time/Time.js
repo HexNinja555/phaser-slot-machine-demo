@@ -1,7 +1,7 @@
 import Key from '../../Key/keyScene';
 import Config from '../../Config/config';
 import Style from '../../Css/style';
-
+//Class Time
 export default class Time {
     constructor(scene, keyTime = Key.time) {
         this.scene = scene;
@@ -11,6 +11,9 @@ export default class Time {
 
     addTime() {
         this.txtTime = this.scene.add.text(Config.width - 1260, Config.height - 700, '', Style.styleTime);
+        //function callbackTime
+        this.callbackTime();
+        //event loop time
         this.scene.time.addEvent({
             delay: 1000,
             callback: this.callbackTime,
@@ -18,6 +21,8 @@ export default class Time {
             loop: true
         });
     }
+
+    /*end function add time*/
 
     callbackTime() {
         //get clock
@@ -31,4 +36,5 @@ export default class Time {
         const time = hours + ':' + minutes + ':' + seconds;
         this.txtTime.setText(time);
     }
+    /*end function call back time*/
 }

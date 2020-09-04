@@ -1,7 +1,8 @@
+//Import Scene
 import PreloadScene from '../Scene/PreloadScene';
 import BootScene from '../Scene/BootScene';
 import GameScene from '../Scene/GameScene';
-
+//Config
 export default {
     type: Phaser.WEBGL,
     parent: "slot-game-phaser3",

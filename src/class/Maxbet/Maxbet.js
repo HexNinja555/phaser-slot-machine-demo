@@ -3,7 +3,7 @@ import Config from '../../Config/config';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
 import Sprite from '../Sprite';
-
+//Class Maxbet
 export default class Maxbet {
     constructor(scene, keyMaxbet = Key.maxbet) {
         this.scene = scene;
@@ -34,5 +34,5 @@ export default class Maxbet {
         this.maxBet.on('pointerup', () => this.maxBet.setScale(1));
     }
 
-    /*end function*/
+    /*end function add maxbet*/
 }

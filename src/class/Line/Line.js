@@ -3,7 +3,7 @@ import Config from '../../Config/config';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
 import Sprite from '../Sprite';
-
+//Class Line
 export default class Line {
     constructor(scene, keyLine = Key.lines) {
         this.scene = scene;
@@ -36,5 +36,5 @@ export default class Line {
         //pointer up
         this.btnLine.on('pointerup', () => this.btnLine.setScale(1));
     }
-    /*end function*/
+    /*end function add line*/
 }

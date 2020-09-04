@@ -2,6 +2,7 @@ import Config from '../../Config/config';
 import Options from '../../Constants/options';
 import Style from '../../Css/style';
 import Key from '../../Key/keyScene';
+//import Class
 import Sprite from '../Sprite';
 import Tween from '../../Class/Tween/Tween';
 
@@ -79,8 +80,6 @@ export default class BaseSpin {
         this.scene.maxBet.maxBet.setTint(0xa09d9d);
         this.scene.coin.coin.setTint(0xa09d9d);
         this.scene.btnLine.btnLine.setTint(0xa09d9d);
-        //this.scene.info.info.setTint(0xa09d9d);
-        //this.scene.credits.credits.setTint(0xa09d9d);
         this.scene.btnMusic.setTint(0xa09d9d);
         this.scene.btnSound.setTint(0xa09d9d);
     }

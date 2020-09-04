@@ -3,7 +3,7 @@ import Style from '../../Css/style';
 import Config from '../../Config/config';
 import Key from '../../Key/keyScene';
 import Sprite from '../Sprite';
-
+//Class Info
 export default class Info {
     constructor(scene, keyInfo = Key.info) {
         this.scene = scene;
@@ -18,7 +18,7 @@ export default class Info {
         this.info.on('pointerdown', () => this.showPayTable(), this);
     }
 
-    /*end function*/
+    /*end function add info*/
 
     showPayTable() {
         //play audio button
@@ -29,19 +29,20 @@ export default class Info {
         this.paytable.on('pointerdown', () => this.deleteTable());
     }
 
-    /* end funtion */
+    /* end funtion show paytable*/
 
     showTable() {
         this.paytable = new Sprite(this.scene, Config.width / 2, Config.height / 2,
             'about', 'paytable.png').setInteractive();
     }
 
-    /*end function*/
+    /*end function show table*/
 
     deleteTable() {
         //play audio button
         this.scene.audioPlayButton();
         this.paytable.destroy();
     }
-    /*end function*/
+
+    /*end function delete table*/
 }
